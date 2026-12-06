@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07030f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><title>OVERKILL</title>
+<style>
+:root{--c:#37f0ff;--m:#ff3fd0;--p:#8a5cff;--bg:#07030f;--tx:#e9e4ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:"Arial Narrow","Roboto Condensed",Impact,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background:#0a0418}
+.hide{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none}
+#xh{position:absolute;left:50%;top:50%;width:0;height:0}
+#xh i{position:absolute;background:var(--xc,#37f0ff);opacity:var(--xo,1)}
+#hm{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;transition:opacity .25s}
+#hm:before,#hm:after{content:"";position:absolute;left:12px;top:-2px;width:2px;height:30px;background:#fff;transform:rotate(45deg)}
+#hm:after{transform:rotate(-45deg)}#hm.h{opacity:1;transition:none}#hm.hs:before,#hm.hs:after{background:#ff3b5c}
+#scope{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 0 24vmin,#000 24.3vmin);}
+#scope:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+#flashov,#dmgov{position:absolute;inset:0;opacity:0}
+#flashov{background:#fff}#dmgov{background:radial-gradient(ellipse at center,transparent 45%,rgba(255,30,70,.75))}
+#dmgdir{position:absolute;left:50%;top:50%;width:0;height:0}
+#dmgdir b{position:absolute;left:-60px;top:-150px;width:120px;height:150px;transform-origin:60px 150px;animation:fd 1s forwards}
+#dmgdir b:after{content:"";position:absolute;left:30px;top:0;width:60px;height:18px;background:linear-gradient(#ff2a55,transparent);clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes fd{to{opacity:0}}
+#top{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;font-size:20px;letter-spacing:2px;text-shadow:0 0 12px var(--p)}
+#top div{background:rgba(10,4,26,.55);border:1px solid #4b2e9a;padding:3px 14px;border-radius:4px}
+#kf{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(44px + env(safe-area-inset-top));text-align:right;font-size:14px;letter-spacing:1px}
+#kf div{background:rgba(10,4,26,.6);border-right:3px solid var(--c);padding:2px 8px;margin-bottom:3px;animation:fd 5s forwards;text-shadow:0 0 6px #000}
+#kf .me{border-color:var(--m);color:#ffd9f6}
+#ann{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:clamp(30px,7vmin,64px);font-weight:900;letter-spacing:6px;color:#fff;text-shadow:0 0 18px var(--m),0 0 40px var(--p);opacity:0;font-family:Impact,"Arial Black",sans-serif;font-style:italic}
+#ann.s{animation:ann 1.7s forwards}#ann small{display:block;font-size:.34em;letter-spacing:4px;color:var(--c);font-style:normal}
+@keyframes ann{0%{opacity:0;transform:scale(1.8)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.96)}}
+#stat{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));min-width:210px}
+#hpn{font-size:44px;font-weight:900;font-family:Impact,sans-serif;line-height:1;text-shadow:0 0 14px var(--c)}
+.bar{height:7px;background:rgba(255,255,255,.12);margin-top:5px;border:1px solid #3b2a73;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--p),var(--c))}
+#shb i{background:linear-gradient(90deg,#ffe36b,#fff)}
+#ammo{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));text-align:right}
+#ammo b{font-size:46px;font-family:Impact,sans-serif;line-height:1;text-shadow:0 0 14px var(--m)}#ammo span{display:block;font-size:13px;letter-spacing:2px;color:#b9a6ff}
+#abs{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px}
+.ab{position:relative;width:54px;height:54px;border:2px solid var(--c);background:rgba(10,4,26,.7);border-radius:8px;overflow:hidden;text-align:center;font-size:22px;line-height:46px}
+.ab small{position:absolute;left:3px;top:0;font-size:10px;line-height:12px;color:#fff;opacity:.8}.ab u{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);height:0;text-decoration:none}
+.ab.rdy{box-shadow:0 0 12px var(--c)}.ab.ult{border-color:var(--m)}.ab.ult.rdy{box-shadow:0 0 16px var(--m);animation:pl 1s infinite}.ab em{position:absolute;right:2px;bottom:0;font-size:11px;font-style:normal}
+@keyframes pl{50%{background:rgba(255,63,208,.35)}}
+#fps{position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top));font-size:12px;color:#7ef;opacity:.8}
+#resp{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:30px;letter-spacing:4px;text-shadow:0 0 16px var(--m)}
+#wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,3,15,.8);font-size:24px;letter-spacing:4px;pointer-events:auto}
+#touch{position:absolute;inset:0}
+.tb{position:absolute;border:2px solid rgba(190,170,255,.8);border-radius:50%;background:rgba(40,20,90,.35);display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;pointer-events:auto;transform:translate(-50%,-50%);color:#fff;text-align:center;font-weight:700}
+.tb.on{background:rgba(120,70,255,.6)}.tb.edit{outline:2px dashed var(--c)}
+#joyb{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid rgba(190,170,255,.5);background:rgba(40,20,90,.2)}
+#joys{position:absolute;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(150,110,255,.6)}
+#sb{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,3,15,.7);z-index:20;pointer-events:none}
+#sb table{border-collapse:collapse;min-width:min(560px,92vw);background:rgba(15,8,35,.92);border:1px solid #4b2e9a}
+#sb th,#sb td{padding:5px 12px;text-align:left;font-size:15px;letter-spacing:1px}#sb th{color:var(--c);border-bottom:1px solid #4b2e9a}#sb tr.me td{background:rgba(138,92,255,.3)}
+#sb h2{margin:0;padding:10px 14px;letter-spacing:4px;color:var(--m)}
+/* menus */
+.scr{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(ellipse at 20% 0,#2a0f5e 0,transparent 55%),radial-gradient(ellipse at 100% 100%,#4a0b44 0,transparent 50%),var(--bg);padding:calc(14px + env(safe-area-inset-top)) 18px 24px;touch-action:pan-y}
+.scr *{touch-action:pan-y}.scr input,.scr button,.scr select,.scr canvas{touch-action:manipulation}
+h1{margin:0;font-family:Impact,"Arial Black",sans-serif;font-style:italic;font-size:clamp(40px,9vmin,84px);letter-spacing:6px;background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(138,92,255,.7))}
+.sub{letter-spacing:5px;color:#b9a6ff;font-size:12px;margin-bottom:12px}
+h3{margin:14px 0 6px;color:var(--c);letter-spacing:3px;font-size:14px}
+.btn{display:inline-block;background:linear-gradient(135deg,#5b2fd6,#c02ab0);color:#fff;border:0;border-radius:6px;padding:12px 20px;font:700 16px/1 inherit;letter-spacing:3px;margin:4px 6px 4px 0;cursor:pointer;box-shadow:0 0 18px rgba(138,92,255,.5)}
+.btn.g{background:transparent;border:1px solid #6a4bd0;box-shadow:none}.btn.sm{padding:8px 12px;font-size:13px}.btn:active{filter:brightness(1.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.card{border:1px solid #3b2a73;background:rgba(20,10,48,.8);padding:8px;border-radius:6px;cursor:pointer;position:relative}
+.card.sel{border-color:var(--c);box-shadow:0 0 14px rgba(55,240,255,.4)}.card b{letter-spacing:2px;display:block}.card small{color:#b9a6ff;font-size:11px;letter-spacing:1px}.card i{position:absolute;left:0;top:0;bottom:0;width:4px}
+.panel{background:rgba(15,8,35,.8);border:1px solid #3b2a73;border-radius:8px;padding:10px 12px;margin:8px 0}
+.row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px;letter-spacing:1px}.row label{width:150px;flex:none}.row input[type=range]{flex:1}
+input[type=text],textarea,select{background:#150a30;color:#fff;border:1px solid #4b2e9a;border-radius:5px;padding:9px;font:inherit;width:100%;letter-spacing:1px;user-select:text;-webkit-user-select:text}
+textarea{height:84px;font-size:12px;font-family:monospace}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.seg{display:flex;gap:6px}.seg .btn{flex:1;margin:0;text-align:center}.seg .btn.on{background:linear-gradient(135deg,#1aa6c8,#5b2fd6)}
+#qrbox{background:#fff;padding:8px;display:inline-block;border-radius:6px}#qrbox canvas{display:block;width:min(66vw,280px);height:auto;image-rendering:pixelated}
+#scan{width:100%;max-width:340px;border-radius:8px;background:#000}
+.ab-list div{font-size:13px;margin:3px 0;letter-spacing:.5px}.ab-list b{color:var(--c)}
+.note{font-size:12px;color:#b9a6ff;line-height:1.4;letter-spacing:.5px}.err{color:#ff7a96}.ok{color:#6dffb3}
+#xprev{position:relative;height:90px;background:#1a1030;border-radius:6px;overflow:hidden}#xprev #xh{left:50%;top:50%}
+</style></head><body>
+<canvas id="gl"></canvas>
+<div id="hud" class="hide">
+ <div id="scope" class="hide"></div><div id="flashov"></div><div id="dmgov"></div><div id="dmgdir"></div>
+ <div id="xh"></div><div id="hm"></div>
+ <div id="top"><div id="t0"></div><div id="t1"></div></div>
+ <div id="kf"></div><div id="ann"></div><div id="fps"></div><div id="resp"></div>
+ <div id="stat"><div id="hpn">100</div><div class="bar" id="hpb"><i></i></div><div class="bar" id="shb"><i></i></div></div>
+ <div id="ammo"><b id="am">30</b><span id="wn">PULSE-9</span></div>
+ <div id="abs"></div>
+ <div id="touch" class="hide"><div id="joyb" class="hide"><div id="joys"></div></div></div>
+ <div id="wait" class="hide">WAITING FOR HOST TO START…</div>
+</div>
+<div id="sb" class="hide"></div>
+
+<div id="scrMain" class="scr">
+ <h1>OVERKILL</h1><div class="sub">NEON ARENA SHOOTER · LAN · OFFLINE</div>
+ <div class="two"><div>
+  <h3>CALLSIGN</h3><input type="text" id="name" maxlength="12" placeholder="Your name">
+  <h3>AGENT</h3><div class="grid" id="agents"></div>
+ </div><div>
+  <div class="panel" id="agInfo"></div>
+  <h3>MODE</h3><div class="seg" id="modeSeg"><button class="btn on" data-m="ffa">FREE FOR ALL</button><button class="btn" data-m="tdm">TEAM DM</button></div>
+  <div class="row"><label>BOTS</label><input type="range" id="bots" min="0" max="7" step="1"><span id="botsV"></span></div>
+  <div class="row"><label>BOT SKILL</label><input type="range" id="diff" min="0" max="2" step="1"><span id="diffV"></span></div>
+  <button class="btn" id="bSolo">PLAY</button><button class="btn g" id="bHost">HOST LAN GAME</button><button class="btn g" id="bJoin">JOIN LAN GAME</button><button class="btn g" id="bSet">SETTINGS</button>
+  <div class="note" id="mnote"></div>
+ </div></div>
+</div>
+
+<div id="scrHost" class="scr hide">
+ <h1 style="font-size:44px">HOST LAN GAME</h1><div class="note">1) Turn on your phone's hotspot (or join the same Wi-Fi). No internet needed.<br>2) For each friend: tap ADD FRIEND, they scan your code (or paste it), then you scan/paste THEIR reply.<br>3) When everyone shows as connected, press START.</div>
+ <div class="panel"><div id="peers" class="note">Players: you</div>
+ <button class="btn" id="hAdd">ADD FRIEND</button><button class="btn g sm" id="hLan">LAN-ADDRESS MODE</button></div>
+ <div id="hInv" class="panel hide"><div class="note">Friend scans this (JOIN LAN GAME → SCAN), or copy the text to them:</div>
+  <div id="qrbox"><canvas id="qrc"></canvas></div><textarea id="hCode" readonly></textarea><button class="btn sm g" id="hCopy">COPY</button>
+  <h3>THEIR REPLY</h3><div class="note">Scan the QR on their screen, or paste their reply text:</div>
+  <button class="btn sm" id="hScan">SCAN THEIR QR</button><video id="scanH" class="hide" playsinline muted style="width:100%;max-width:340px"></video><textarea id="hAns" placeholder="Paste reply code here"></textarea><button class="btn sm" id="hAcc">CONNECT</button><div id="hMsg" class="note"></div></div>
+ <button class="btn" id="hStart">START MATCH</button><button class="btn g" id="hBack">BACK</button>
+</div>
+
+<div id="scrJoin" class="scr hide">
+ <h1 style="font-size:44px">JOIN LAN GAME</h1><div class="note">Be on the host's hotspot / Wi-Fi. Scan the host's QR, or paste their code.</div>
+ <div class="panel"><button class="btn sm" id="jScan">SCAN HOST QR</button><video id="scanJ" class="hide" playsinline muted style="width:100%;max-width:340px"></video>
+ <textarea id="jCode" placeholder="Paste host code here"></textarea><button class="btn sm" id="jGo">CONNECT</button><button class="btn g sm" id="jLan">LAN-ADDRESS MODE</button><div id="jMsg" class="note"></div></div>
+ <div id="jRep" class="panel hide"><div class="note ok">Show this to the host (they scan it, or paste the text). Keep this screen open until you're connected.</div>
+  <div id="qrbox2" style="background:#fff;padding:8px;display:inline-block;border-radius:6px"><canvas id="qrc2" style="display:block;width:min(66vw,280px);height:auto;image-rendering:pixelated"></canvas></div><textarea id="jOut" readonly></textarea><button class="btn sm g" id="jCopy">COPY</button></div>
+ <button class="btn g" id="jBack">BACK</button>
+</div>
+
+<div id="scrSet" class="scr hide">
+ <h1 style="font-size:44px">SETTINGS</h1>
+ <div class="two"><div>
+  <h3>AIM</h3><div id="setAim"></div>
+  <h3>VIDEO</h3><div id="setVid"></div>
+  <h3>AUDIO</h3><div id="setAud"></div>
+ </div><div>
+  <h3>CROSSHAIR</h3><div id="xprev"><div id="xhp"></div></div><div id="setXh"></div>
+  <h3>TOUCH HUD</h3><div id="setHud"></div><button class="btn sm" id="hudEdit">EDIT BUTTON LAYOUT</button><button class="btn sm g" id="hudReset">RESET LAYOUT</button>
+ </div></div>
+ <button class="btn" id="setBack">DONE</button>
+</div>
+
+<div id="scrPause" class="scr hide" style="background:rgba(7,3,15,.82)">
+ <h1 style="font-size:44px">PAUSED</h1><button class="btn" id="pRes">RESUME</button><button class="btn g" id="pSet">SETTINGS</button><button class="btn g" id="pQuit">LEAVE MATCH</button>
+</div>
+<div id="hudBar" class="hide" style="position:fixed;left:0;right:0;top:10px;z-index:40;text-align:center"><button class="btn" id="hudDone">DONE EDITING</button></div>
+<div id="err" class="hide" style="position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#400;color:#fff;padding:8px;font-size:12px"></div>
+<script src="qr.js"></script><script src="data.js"></script><script src="gfx.js"></script><script src="sim.js"></script><script src="net.js"></script><script src="ui.js"></script>
+</body></html>
